@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зенит: Тестовый выпуск №0</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=PT+Serif:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+
+    <!-- jQuery & Turn.js -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/4.1.0/turn.min.js"></script>
+
+    <style>
+        :root {
+            --zenit-blue: #0032A0;
+            --zenit-light-blue: #00A3E0;
+            --zenit-gold: #FFD700;
+            /* Paper colors */
+            --paper-bg: #f4efdf;
+            --paper-shadow: #d3cbb6;
+            --text-dark: #2c2c2c;
+            --ink-color: #1a1a1a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'PT Serif', serif;
+            background: radial-gradient(circle at center, #2c3e50 0%, #000000 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            color: var(--text-dark);
+        }
+
+        /* --- Controls & Header --- */
+        .top-controls {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            color: white;
+            z-index: 10;
+        }
+
+        .btn-control {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            font-family: 'PT Serif', serif;
+        }
+
+        .btn-control:hover { background: var(--zenit-blue); border-color: var(--zenit-blue); }
+        .btn-home { text-decoration: none; }
+
+        /* --- Flipbook Container --- */
+        .flip-book-container {
+            position: relative;
+            /* Margin adjusted for Turn.js shadows */
+            margin: 40px auto; 
+        }
+
+        /* Page Styles for Turn.js */
+        .page {
+            background-color: var(--paper-bg);
+            overflow: hidden;
+            position: relative;
+            /* Paper Texture Effect */
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.05) 0%, transparent 5%, transparent 95%, rgba(0,0,0,0.05) 100%),
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.1'/%3E%3C/svg%3E");
+            
+            /* Turn.js specific styles */
+            width: 100%;
+            height: 100%;
+            box-shadow: inset -5px 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Hard shadow for the book effect */
+        .turn-page {
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+
+        /* Page Content Padding & Layout */
+        .page-content {
+            padding: 40px;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .page-number {
+            position: absolute;
+            bottom: 15px;
+            width: 100%;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            color: #888;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        /* Typography */
+        h1, h2, h3 { 
+            font-family: 'Playfair Display', serif; 
+            color: var(--ink-color); 
+            line-height: 1.2;
+        }
+        
+        h1 { font-weight: 900; text-transform: uppercase; }
+        
+        h2 { 
+            border-bottom: 2px solid var(--text-dark); 
+            padding-bottom: 5px; 
+            margin-bottom: 15px; 
+            font-size: 1.8rem; 
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        h3 { font-size: 1.4rem; margin-bottom: 10px; font-style: italic; }
+        
+        p { 
+            font-size: 1.05rem; 
+            line-height: 1.5; 
+            margin-bottom: 15px; 
+            text-align: justify; 
+            color: var(--ink-color);
+        }
+
+        /* Multi-column layout for newspaper feel */
+        .cols-2 {
+            column-count: 2;
+            column-gap: 30px;
+            column-rule: 1px solid #ccc;
+        }
+
+        .drop-cap::first-letter {
+            float: left;
+            font-size: 3.5rem;
+            line-height: 0.8;
+            padding-right: 8px;
+            padding-top: 4px;
+            color: var(--zenit-blue);
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+        }
+
+        .separator {
+            border: 0;
+            height: 1px;
+            background: #333;
+            margin: 20px 0;
+            opacity: 0.3;
+        }
+
+        /* Specific Page Layouts */
+        
+        /* Cover */
+        .cover-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            border: 4px double var(--text-dark);
+            padding: 30px !important;
+        }
+        
+        .masthead {
+            width: 100%;
+            border-bottom: 3px solid var(--text-dark);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .cover-logo-text {
+            font-family: 'Pacifico', cursive; /* Handwritten style as requested */
+            font-size: 5rem;
+            color: var(--zenit-blue);
+            margin: 0;
+            line-height: 1;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+
+        .cover-subtitle { 
+            font-size: 1rem; 
+            color: #444; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            margin-top: 5px;
+            font-weight: bold;
+        }
+
+        .cover-date-line {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-size: 0.9rem;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+            padding: 5px 0;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .main-image-placeholder {
+            width: 100%;
+            height: 250px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            border: 1px solid #999;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(120%); /* Newspaper photo style */
+        }
+
+        .image-caption {
+            font-size: 0.8rem;
+            font-style: italic;
+            color: #555;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .cover-headlines {
+            text-align: left;
+            width: 100%;
+            margin-top: auto;
+        }
+        
+        .cover-headline-item {
+            border-bottom: 1px dotted #999;
+            padding: 5px 0;
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .cover-disclaimer { 
+            font-size: 0.7rem; 
+            color: #666; 
+            margin-top: 10px; 
+            font-style: italic; 
+        }
+
+        /* Content Pages */
+        .article-header { margin-bottom: 20px; }
+        .article-meta { font-size: 0.85rem; color: #666; margin-bottom: 5px; display: block; text-transform: uppercase; }
+        
+        /* Tables */
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; font-family: 'PT Serif', serif; }
+        .data-table th { background: var(--text-dark); color: white; padding: 8px; text-align: left; font-family: 'Playfair Display', serif; }
+        .data-table td { padding: 8px; border-bottom: 1px solid #ccc; }
+        .data-table tr:nth-child(even) { background: rgba(0,0,0,0.03); }
+        .highlight-row { background: rgba(0, 50, 160, 0.1) !important; font-weight: bold; color: var(--zenit-blue); }
+
+        /* Back Cover */
+        .back-cover {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--zenit-blue);
+            color: white;
+            text-align: center;
+            border: 4px solid white;
+        }
+        .back-cover h2 { color: var(--zenit-gold); border-color: white; }
+        .back-cover p { color: rgba(255,255,255,0.9); text-align: center; }
+        .next-issue-box { border: 2px solid var(--zenit-gold); padding: 30px; margin-bottom: 40px; background: rgba(0,0,0,0.2); }
+
+        /* Navigation Overlay */
+        .nav-overlay {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            color: white;
+            z-index: 100;
+            font-family: 'PT Serif', serif;
+        }
+        .nav-btn { background: none; border: none; color: white; cursor: pointer; font-size: 1.2rem; transition: color 0.2s; }
+        .nav-btn:hover { color: var(--zenit-gold); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .flip-book-container { width: 95vw !important; height: 70vh !important; }
+            .page-content { padding: 20px; }
+            .cover-logo-text { font-size: 3.5rem; }
+            .cols-2 { column-count: 1; }
+            h2 { font-size: 1.4rem; }
+            p { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Controls -->
+    <div class="top-controls">
+        <a href="index.html" class="btn-control btn-home"><i class="fas fa-arrow-left"></i> На главную</a>
+        <div style="font-family: 'Playfair Display'; font-weight: bold;">ГАЗЕТА «ЗЕНИТ»</div>
+        <button class="btn-control" onclick="alert('Функция скачивания PDF в разработке')"><i class="fas fa-download"></i> Скачать PDF</button>
+    </div>
+
+    <!-- Flipbook Wrapper -->
+    <div class="flip-book-container" id="flipbook">
+        <!-- Pages will be injected here by JS -->
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="nav-overlay">
+        <button class="nav-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+        <span id="pageInfo">Стр. 1 / 8</span>
+        <button class="nav-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        /* 
+         * ========================================================================
+         * DATA CONFIGURATION
+         * Edit this object to change the content of the newspaper.
+         * ========================================================================
+         */
+        const newspaperData = {
+            title: "ЗЕНИТ",
+            subtitle: "Независимое фанатское издание",
+            issueNumber: "Тестовый выпуск №0",
+            date: new Date().toLocaleDateString('ru-RU', { year: 'numeric', month: 'long', day: 'numeric' }),
+            disclaimer: "Данное издание является независимым фанатским проектом и не связано с ФК \"Зенит\" (Санкт-Петербург). Все материалы созданы болельщиками для болельщиков.",
+            
+            // Page 2 Content
+            tocHeadlines: [
+                "Интервью с легендой клуба",
+                "Анализ тактики Семака",
+                "Календарь ближайших матчей",
+                "Турнирная таблица РПЛ",
+                "Колонка болельщика"
+            ],
+            mainNews: {
+                headline: "Зенит разгромил соперника в Кубке России",
+                text: "В захватывающем матче четвертьфинала Кубка России сине-бело-голубые продемонстрировали великолепную игру. Три гола во втором тайме сняли все вопросы о победителе. Команда показала высокий прессинг и точность в завершении атак. «Мы сыграли как единый механизм», — отметил главный тренер после матча. Болельщики на трибунах скандировали гимны до самого финального свистка, создавая невероятную атмосферу поддержки."
+            },
+
+            // Page 3 & 4 Articles
+            articles: [
+                {
+                    page: 3,
+                    headline: "Тактика Семака",
+                    subhead: "Как "Зенит" доминирует в центре поля",
+                    text: "Сергей Семак вновь доказал свою репутацию одного из лучших тактиков лиги. Использование гибридной схемы 4-4-2 / 4-3-3 позволяет команде контролировать темп игры. Ключевым фактором стала подвижность полузащитников, которые свободно меняются позициями, создавая численное преимущество в опорной зоне и разрушая прессинг соперника. Аналитики отмечают, что именно контроль центра поля стал залогом успеха в последних пяти матчах чемпионата."
+                },
+                {
+                    page: 4,
+                    headline: "Александр Кержаков",
+                    subhead: "\"Люблю \"Зенит\" и город на Неве\"",
+                    text: "«Я вижу огромный потенциал в нынешнем составе», — заявил лучший бомбардир в истории клуба. В эксклюзивном интервью нашему изданию Александр обсудил важность академии, текущую форму нападающих и свои ожидания от концовки сезона. «Главное — сохранять голод до побед и играть на радость нашим преданным болельщикам», — подчеркнул легенда. Он также поделился воспоминаниями о своих первых годах в клубе и том, как изменился футбол за последние десятилетия."
+                }
+            ],
+
+            // Page 5 & 6 Data
+            calendar: [
+                { date: "20.04.2026", opponent: "Спартак", location: "Дома", tournament: "РПЛ", time: "19:00" },
+                { date: "27.04.2026", opponent: "Динамо", location: "В гостях", tournament: "Кубок", time: "16:30" },
+                { date: "04.05.2026", opponent: "Краснодар", location: "Дома", tournament: "РПЛ", time: "19:00" },
+                { date: "11.05.2026", opponent: "Локомотив", location: "В гостях", tournament: "РПЛ", time: "18:00" },
+                { date: "18.05.2026", opponent: "ЦСКА", location: "Дома", tournament: "РПЛ", time: "19:00" }
+            ],
+            standings: [
+                { pos: 1, team: "Зенит", played: 24, points: 58 },
+                { pos: 2, team: "Краснодар", played: 24, points: 52 },
+                { pos: 3, team: "Динамо", played: 24, points: 49 },
+                { pos: 4, team: "Спартак", played: 24, points: 45 },
+                { pos: 5, team: "Локомотив", played: 24, points: 42 }
+            ],
+
+            // Page 7 Content
+            fanColumn: {
+                headline: "Почему мы верим в команду",
+                text: "Для нас футбол — это не просто игра. Это ритм сердца города. Мы верим в команду не потому, что она всегда выигрывает, а потому, что она наша. Каждое движение по трибунам, каждый скандированный гимн — это наша энергия, которая помогает игрокам на поле. В этот сезон мы снова чувствуем нечто особенное. Что-то, что приводит к чемпионству. Только Зенит! Мы будем с ними и в дождь, и в снег, потому что это наш клуб, наша история и наша гордость."
+            },
+
+            // Page 8 Content
+            nextIssueAnnounce: "В следующем выпуске: эксклюзивное интервью с капитаном, подробный разбор дерби, история клуба 1980-х и многое другое!"
+        };
+
+        /* 
+         * ========================================================================
+         * PAGE GENERATION LOGIC
+         * ========================================================================
+         */
+        
+        function generatePages() {
+            const container = document.getElementById('flipbook');
+            
+            // Helper to create page structure
+            const createPage = (contentHTML, pageNum, isCover = false, isBack = false) => {
+                const div = document.createElement('div');
+                div.className = `page ${isCover ? 'cover-page' : ''} ${isBack ? 'back-cover' : ''}`;
+                
+                let inner = `<div class="page-content">${contentHTML}</div>`;
+                if (!isCover && !isBack) {
+                    inner += `<div class="page-number">${pageNum}</div>`;
+                }
+                
+                div.innerHTML = inner;
+                return div;
+            };
+
+            // --- Page 1: Cover ---
+            const page1Content = `
+                <div class="masthead">
+                    <h1 class="cover-logo-text">Зенит</h1>
+                    <div class="cover-subtitle">${newspaperData.subtitle}</div>
+                </div>
+                
+                <div class="cover-date-line">
+                    <span>${newspaperData.date}</span>
+                    <span>${newspaperData.issueNumber}</span>
+                    <span>Цена: Бесплатно</span>
+                </div>
+
+                <div class="main-image-placeholder">
+                    <i class="fas fa-shield-alt" style="font-size: 5rem; color: #aaa;"></i>
+                </div>
+                <div class="image-caption">Стадион «Газпром Арена» готовится к битве.</div>
+
+                <div class="cover-headlines">
+                    <div class="cover-headline-item">Зенит разгромил соперника в Кубке России</div>
+                    <div class="cover-headline-item">Тактика Семака: доминирование в центре</div>
+                    <div class="cover-headline-item">Кержаков: «Люблю Зенит и город на Неве»</div>
+                </div>
+
+                <div class="cover-disclaimer">${newspaperData.disclaimer}</div>
+            `;
+            container.appendChild(createPage(page1Content, 1, true));
+
+            // --- Page 2: Main News ---
+            const page2Content = `
+                <div class="article-header">
+                    <span class="article-meta">Главная новость</span>
+                    <h2>${newspaperData.mainNews.headline}</h2>
+                </div>
+                <p class="drop-cap cols-2">${newspaperData.mainNews.text}</p>
+                <hr class="separator">
+                <div style="margin-top: auto;">
+                    <h3>Также в номере:</h3>
+                    <ul style="list-style-type: square; padding-left: 20px; font-size: 0.95rem;">
+                        ${newspaperData.tocHeadlines.map(h => `<li>${h}</li>`).join('')}
+                    </ul>
+                    <p style="text-align: right; font-style: italic; font-size: 0.9rem; margin-top: 10px;">Продолжение на стр. 3 &rarr;</p>
+                </div>
+            `;
+            container.appendChild(createPage(page2Content, 2));
+
+            // --- Page 3: Tactics ---
+            const art2 = newspaperData.articles.find(a => a.page === 3);
+            const page3Content = `
+                <div class="article-header">
+                    <span class="article-meta">Аналитика</span>
+                    <h2>${art2.headline}</h2>
+                    <h3>${art2.subhead}</h3>
+                </div>
+                <div class="cols-2">
+                    <p class="drop-cap">${art2.text}</p>
+                </div>
+                <div style="margin-top: 20px; border: 1px dashed #999; padding: 10px; text-align: center; background: rgba(255,255,255,0.5);">
+                    <i class="fas fa-chess-board" style="font-size: 2rem; color: #666; margin-bottom: 5px;"></i>
+                    <p style="font-size: 0.8rem; margin: 0; text-align: center;">Схема расстановки: 4-3-3</p>
+                </div>
+            `;
+            container.appendChild(createPage(page3Content, 3));
+
+            // --- Page 4: Interview ---
+            const art1 = newspaperData.articles.find(a => a.page === 4);
+            const page4Content = `
+                <div class="article-header">
+                    <span class="article-meta">Интервью</span>
+                    <h2>${art1.headline}</h2>
+                    <h3>${art1.subhead}</h3>
+                </div>
+                <div class="cols-2">
+                    <p class="drop-cap">${art1.text}</p>
+                </div>
+                <div style="margin-top: auto; text-align: center; color: #ccc;">
+                    <i class="fas fa-user-circle" style="font-size: 3rem;"></i>
+                    <p style="font-size: 0.8rem; color: #888;">Фото из архива редакции</p>
+                </div>
+            `;
+            container.appendChild(createPage(page4Content, 4));
+
+            // --- Page 5: Calendar ---
+            const calRows = newspaperData.calendar.map(m => `
+                <tr>
+                    <td>${m.date}</td>
+                    <td><b>${m.opponent}</b></td>
+                    <td>${m.tournament}</td>
+                    <td>${m.location}</td>
+                    <td>${m.time}</td>
+                </tr>
+            `).join('');
+
+            const page5Content = `
+                <div class="article-header">
+                    <span class="article-meta">Расписание</span>
+                    <h2>Календарь матчей</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Дата</th><th>Соперник</th><th>Турнир</th><th>Место</th><th>Время</th></tr>
+                    </thead>
+                    <tbody>${calRows}</tbody>
+                </table>
+                <div style="margin-top: 20px; font-size: 0.9rem; color: #666; text-align: center; font-style: italic;">
+                    <i class="fas fa-info-circle"></i> Расписание может быть изменено телетрансляторами.
+                </div>
+            `;
+            container.appendChild(createPage(page5Content, 5));
+
+            // --- Page 6: Standings ---
+            const standRows = newspaperData.standings.map(s => `
+                <tr class="${s.team === 'Зенит' ? 'highlight-row' : ''}">
+                    <td>${s.pos}</td>
+                    <td>${s.team}</td>
+                    <td>${s.played}</td>
+                    <td><b>${s.points}</b></td>
+                </tr>
+            `).join('');
+
+            const page6Content = `
+                <div class="article-header">
+                    <span class="article-meta">Статистика</span>
+                    <h2>Турнирная таблица РПЛ</h2>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr><th>#</th><th>Команда</th><th>И</th><th>О</th></tr>
+                    </thead>
+                    <tbody>${standRows}</tbody>
+                </table>
+                <div style="margin-top: 20px; text-align: center;">
+                    <div style="display: inline-block; padding: 10px 20px; background: var(--text-dark); color: white; font-weight: bold; border-radius: 2px; font-family: 'Playfair Display', serif;">
+                        ЛИДЕР СЕЗОНА
+                    </div>
+                </div>
+            `;
+            container.appendChild(createPage(page6Content, 6));
+
+            // --- Page 7: Fan Column ---
+            const page7Content = `
+                <div class="article-header">
+                    <span class="article-meta">Мнение</span>
+                    <h2>Трибуна</h2>
+                </div>
+                <h3 style="color: var(--zenit-blue); font-size: 1.6rem; margin-bottom: 15px;">${newspaperData.fanColumn.headline}</h3>
+                <p class="drop-cap" style="font-style: italic; font-size: 1.15rem; line-height: 1.6;">"${newspaperData.fanColumn.text}"</p>
+                <div style="margin-top: auto; text-align: right; font-weight: bold; color: var(--zenit-blue); font-family: 'Playfair Display', serif;">
+                    — Преданный болельщик
+                </div>
+            `;
+            container.appendChild(createPage(page7Content, 7));
+
+            // --- Page 8: Back Cover ---
+            const page8Content = `
+                <div class="next-issue-box">
+                    <h2>В следующем выпуске</h2>
+                    <p style="font-size: 1.2rem; line-height: 1.5;">${newspaperData.nextIssueAnnounce}</p>
+                </div>
+                
+                <div style="margin-top: auto; padding-bottom: 20px; width: 100%;">
+                    <div style="border-top: 1px solid rgba(255,255,255,0.3); padding-top: 20px;">
+                        <p style="font-size: 0.9rem; margin-bottom: 10px;"><i class="fas fa-envelope"></i> editor@zenit-fan.ru</p>
+                        <p style="font-size: 0.9rem; margin-bottom: 20px;"><i class="fab fa-vk"></i> vk.com/zenit_fan_press</p>
+                        <p style="font-size: 0.8rem; opacity: 0.7;">${newspaperData.disclaimer}</p>
+                        <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 5px;">&copy; 2026 Газета «Зенит». Сделано болельщиками для болельщиков.</p>
+                    </div>
+                </div>
+            `;
+            container.appendChild(createPage(page8Content, 8, false, true));
+        }
+
+        /* 
+         * ========================================================================
+         * INITIALIZATION (Turn.js)
+         * ========================================================================
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            generatePages();
+
+            // Initialize Turn.js
+            $('#flipbook').turn({
+                width: 800,
+                height: 600,
+                autoCenter: true,
+                duration: 1000,
+                acceleration: true,
+                gradients: true,
+                elevation: 50,
+                when: {
+                    turned: function(e, page) {
+                        document.getElementById('pageInfo').textContent = `Стр. ${page} / 8`;
+                    }
+                }
+            });
+
+            // Button Listeners
+            document.getElementById('prevBtn').addEventListener('click', () => {
+                $('#flipbook').turn('previous');
+            });
+            
+            document.getElementById('nextBtn').addEventListener('click', () => {
+                $('#flipbook').turn('next');
+            });
+            
+            // Initial page info
+            document.getElementById('pageInfo').textContent = `Стр. 1 / 8`;
+        });
+
+    </script>
+</body>
+</html>

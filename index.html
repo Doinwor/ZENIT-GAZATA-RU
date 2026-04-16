@@ -2,43 +2,1202 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>Газета ЗЕНИТ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зенит: Независимое фанатское издание</title>
+    <meta name="description" content="Независимое фанатское издание о ФК Зенит. Новости, аналитика, архивы.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        body { font-family: Georgia, serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
-        h1 { color: #003087; border-bottom: 3px solid #003087; padding-bottom: 10px; }
-        .subtitle { color: #666; font-style: italic; }
-        nav { margin: 20px 0; }
-        nav a { margin-right: 15px; color: #003087; text-decoration: none; font-weight: bold; }
-        nav a:hover { text-decoration: underline; }
-        .news { background: #f4f7fc; border-left: 4px solid #003087; padding: 10px 15px; margin: 15px 0; }
-        .news h3 { margin: 0 0 5px; }
-        .news span { font-size: 0.85em; color: #888; }
-        footer { margin-top: 40px; font-size: 0.85em; color: #aaa; text-align: center; }
+        :root {
+            --zenit-blue: #0032A0;
+            --zenit-light-blue: #00A3E0;
+            --zenit-gold: #FFD700;
+            --text-dark: #1E2A3A;
+            --text-light: #F0F4F8;
+            --bg-gradient: linear-gradient(135deg, #ffffff 0%, #F0F4F8 100%);
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+
+        /* --- Header & Nav --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: padding 0.3s ease;
+            padding: 20px 0;
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--zenit-blue);
+        }
+
+        .brand-text h1 {
+            font-size: 1.5rem;
+            line-height: 1;
+            color: var(--zenit-blue);
+        }
+
+        .brand-text span {
+            font-size: 0.75rem;
+            color: #666;
+            font-family: 'Roboto', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-links a.active::after, .nav-links a:hover::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--zenit-gold);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .current-date {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--zenit-blue);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--zenit-blue);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            margin-top: 80px; /* Offset for fixed header */
+            background: linear-gradient(135deg, var(--zenit-blue) 0%, var(--zenit-light-blue) 100%);
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Animated Background Pattern */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.1) 0%, transparent 20%),
+                              radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 20%);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            from { background-position: 0 0; }
+            to { background-position: 100px 100px; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            padding: 40px 0;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--zenit-gold);
+            color: var(--zenit-blue);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+            background: #ffe44d;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--zenit-blue);
+        }
+
+        /* --- Sections General --- */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--zenit-blue);
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10%;
+            height: 80%;
+            width: 5px;
+            background: var(--zenit-gold);
+            border-radius: 2px;
+        }
+
+        /* --- Matches Block --- */
+        .matches-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .match-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid var(--zenit-blue);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .match-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .match-league {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .match-teams {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .vs-badge {
+            font-size: 0.9rem;
+            color: var(--zenit-light-blue);
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .match-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .btn-add-cal {
+            width: 100%;
+            padding: 10px;
+            background: #f0f4f8;
+            color: var(--zenit-blue);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-add-cal:hover {
+            background: var(--zenit-blue);
+            color: white;
+        }
+
+        .days-counter {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 1.1rem;
+            color: var(--zenit-blue);
+            font-weight: 500;
+        }
+
+        .days-counter i { color: var(--zenit-gold); margin-right: 8px; }
+
+        /* --- News Block --- */
+        .search-bar {
+            margin-bottom: 30px;
+            position: relative;
+            max-width: 400px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-bar input:focus {
+            border-color: var(--zenit-blue);
+            box-shadow: 0 0 0 3px rgba(0, 50, 160, 0.1);
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .news-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            opacity: 0; /* For animation */
+            transform: translateY(20px);
+        }
+
+        .news-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        .news-img {
+            height: 200px;
+            background: linear-gradient(45deg, var(--zenit-blue), var(--zenit-light-blue));
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        /* Placeholder pattern for images */
+        .news-img::after {
+            content: '\f1ea'; /* FontAwesome newspaper icon code if needed, or just text */
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            opacity: 0.2;
+            font-size: 4rem;
+        }
+
+        .news-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-date {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .news-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .news-excerpt {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 20px;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .btn-read-more {
+            color: var(--zenit-blue);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .btn-read-more:hover { color: var(--zenit-light-blue); }
+
+        .btn-share {
+            color: #888;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .btn-share:hover { color: var(--zenit-gold); }
+
+        /* --- Standings & Stats Grid --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .standings-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .standings-table th, .standings-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .standings-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        .standings-table tr:last-child td { border-bottom: none; }
+        
+        .standings-table tr.highlight {
+            background: rgba(0, 50, 160, 0.05);
+            font-weight: bold;
+            color: var(--zenit-blue);
+        }
+
+        .refresh-btn {
+            background: none;
+            border: none;
+            color: var(--zenit-blue);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.5s;
+        }
+        .refresh-btn:hover { transform: rotate(180deg); }
+
+        .top-scorer-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--card-shadow);
+            border-top: 5px solid var(--zenit-gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .player-avatar {
+            width: 100px;
+            height: 100px;
+            background: #eee;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #ccc;
+        }
+
+        .scorer-name { font-size: 1.5rem; font-weight: bold; margin-bottom: 5px; }
+        .scorer-goals { font-size: 2.5rem; color: var(--zenit-gold); font-weight: 900; line-height: 1; }
+        .scorer-label { font-size: 0.9rem; color: #888; text-transform: uppercase; }
+
+        /* --- Archive --- */
+        .archive-scroll {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scrollbar-width: thin;
+        }
+
+        .archive-card {
+            min-width: 250px;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            border: 1px solid #eee;
+            transition: var(--transition);
+        }
+
+        .archive-card:hover { border-color: var(--zenit-blue); }
+
+        .issue-cover {
+            height: 120px;
+            background: var(--zenit-blue);
+            margin-bottom: 15px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.2);
+            font-size: 3rem;
+        }
+
+        /* --- Quote & Weather --- */
+        .extra-widgets {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .quote-box {
+            background: var(--zenit-blue);
+            color: white;
+            padding: 40px;
+            border-radius: 12px;
+            position: relative;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-style: italic;
+        }
+
+        .quote-box i {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+
+        .weather-widget {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* --- Footer & Disclaimer --- */
+        .disclaimer {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 40px auto;
+            max-width: 800px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 30px;
+            margin-bottom: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-left: 20px;
+            transition: color 0.2s;
+        }
+
+        .social-icons a:hover { color: var(--zenit-gold); }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* --- Modal --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 12px;
+            padding: 40px;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #888;
+        }
+        .close-modal:hover { color: var(--zenit-blue); }
+
+        /* --- Responsive --- */
+        @media (max-width: 992px) {
+            .stats-grid, .extra-widgets { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2.5rem; }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                gap: 20px;
+                text-align: center;
+            }
+            .nav-links.active { transform: translateY(0); }
+            .menu-toggle { display: block; }
+            .header-actions { gap: 10px; }
+            .current-date { display: none; } /* Hide date on small mobile to save space */
+        }
     </style>
 </head>
 <body>
-    <h1>⚽ Газета ЗЕНИТ</h1>
-    <p class="subtitle">Официальное издание болельщиков ФК Зенит</p>
 
-    <nav>
-        <a href="#">Главная</a>
-        <a href="#">Новости</a>
-        <a href="#">Матчи</a>
-        <a href="#">О газете</a>
-    </nav>
+    <!-- Header -->
+    <header id="mainHeader">
+        <div class="container nav-wrapper">
+            <div class="logo-area">
+                <i class="fas fa-shield-alt logo-icon"></i>
+                <div class="brand-text">
+                    <h1>ЗЕНИТ</h1>
+                    <span>Независимое фанатское издание</span>
+                </div>
+            </div>
 
-    <div class="news">
-        <span>12 июля 2025</span>
-        <h3>Зенит открывает новый сезон</h3>
-        <p>Команда готовится к старту чемпионата. Тренировочный лагерь прошёл успешно.</p>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" class="active">Главная</a></li>
+                    <li><a href="#archive">Архив</a></li>
+                    <li><a href="#about">О проекте</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="current-date" id="headerDate"></div>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>Всё о «Зените» —<br>для настоящих болельщиков</h2>
+            <p>Эксклюзивные интервью, глубокая аналитика, история клуба и самые свежие новости из мира сине-бело-голубых.</p>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="alert('Открываем последний выпуск...')">
+                    <i class="fas fa-book-open"></i> Читать последний выпуск
+                </button>
+                <button class="btn btn-secondary" onclick="document.getElementById('archive').scrollIntoView({behavior: 'smooth'})">
+                    Архив номеров
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        
+        <!-- Matches Section -->
+        <section id="matches">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-futbol"></i> Ближайшие матчи</h2>
+            </div>
+            
+            <div class="matches-container" id="matchesContainer">
+                <!-- JS Injected -->
+            </div>
+            
+            <div class="days-counter" id="daysCounter">
+                <!-- JS Injected -->
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section id="news">
+            <div class="section-header">
+                <h2 class="section-title"><i class="far fa-newspaper"></i> Последние новости</h2>
+            </div>
+
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="newsSearch" placeholder="Поиск по новостям...">
+            </div>
+
+            <div class="news-grid" id="newsContainer">
+                <!-- JS Injected -->
+            </div>
+        </section>
+
+        <!-- Stats & Standings -->
+        <section id="stats">
+            <div class="stats-grid">
+                <!-- Standings -->
+                <div>
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fas fa-trophy"></i> Турнирная таблица РПЛ</h2>
+                        <button class="refresh-btn" onclick="alert('Данные обновляются...')"><i class="fas fa-sync-alt"></i></button>
+                    </div>
+                    <table class="standings-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Команда</th>
+                                <th>И</th>
+                                <th>О</th>
+                            </tr>
+                        </thead>
+                        <tbody id="standingsBody">
+                            <!-- JS Injected -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Top Scorer -->
+                <div>
+                    <div class="section-header">
+                        <h2 class="section-title">Лидер</h2>
+                    </div>
+                    <div class="top-scorer-card" id="topScorerCard">
+                        <!-- JS Injected -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Archive Section -->
+        <section id="archive">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-layer-group"></i> Архив выпусков</h2>
+            </div>
+            <div class="archive-scroll" id="archiveContainer">
+                <!-- JS Injected -->
+            </div>
+        </section>
+
+        <!-- Extra Widgets -->
+        <section id="extras">
+            <div class="extra-widgets">
+                <div class="quote-box" id="quoteBox">
+                    <i class="fas fa-quote-left"></i>
+                    <p id="quoteText">Загрузка цитаты...</p>
+                </div>
+                <div class="weather-widget">
+                    <i class="fas fa-cloud-sun" style="color: var(--zenit-light-blue); font-size: 2rem;"></i>
+                    <div>
+                        <div style="font-weight: bold;">Санкт-Петербург</div>
+                        <div>+18°C, Ясно</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Disclaimer -->
+    <div class="container">
+        <div class="disclaimer">
+            <strong>⚠️ Дисклеймер:</strong> Данное издание является независимым фанатским проектом. Оно не связано с ФК "Зенит" (Санкт-Петербург) и не претендует на использование официального бренда. Все материалы созданы болельщиками для болельщиков.
+        </div>
     </div>
 
-    <div class="news">
-        <span>10 июля 2025</span>
-        <h3>Интервью с капитаном</h3>
-        <p>Капитан команды рассказал о целях на сезон и атмосфере в раздевалке.</p>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3 style="margin-bottom: 10px;">Газета «Зенит»</h3>
+                    <p style="opacity: 0.7; font-size: 0.9rem;">Независимый фанатский проект</p>
+                </div>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; <span id="year"></span> Газета «Зенит». Все права защищены. Created by Fans for Fans.
+            </div>
+        </div>
+    </footer>
+
+    <!-- News Modal -->
+    <div class="modal-overlay" id="newsModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2 id="modalTitle" style="margin-bottom: 15px; color: var(--zenit-blue);"></h2>
+            <div id="modalDate" style="color: #888; margin-bottom: 20px; font-size: 0.9rem;"></div>
+            <div id="modalBody" style="line-height: 1.8; color: #333;"></div>
+        </div>
     </div>
 
-    <footer>© 2025 Газета ЗЕНИТ · Все права защищены</footer>
+    <script>
+        /* 
+         * ========================================================================
+         * DATA CONFIGURATION
+         * Edit these arrays to update content on the page.
+         * ========================================================================
+         */
+
+        // 1. Matches Data
+        const matchesData = [
+            { league: "РПЛ", home: "Зенит", away: "Спартак", date: "2026-04-20T19:00:00", location: "Дома" },
+            { league: "Кубок России", home: "Динамо", away: "Зенит", date: "2026-04-27T16:30:00", location: "В гостях" },
+            { league: "РПЛ", home: "Зенит", away: "Краснодар", date: "2026-05-04T19:00:00", location: "Дома" }
+        ];
+
+        // 2. News Data
+        const newsData = [
+            {
+                id: 1,
+                title: "Зенит оформляет чемпионство досрочно?",
+                excerpt: "Аналитики предсказывают золотые медали уже в следующем туре. Разбираем шансы математически.",
+                fullText: "Полный текст новости о чемпионстве. Здесь может быть много текста, интервью с экспертами и статистика. Команда показывает невероятную форму...",
+                date: "17 апреля 2026"
+            },
+            {
+                id: 2,
+                title: "Новый трансфер: кто пополнит состав летом?",
+                excerpt: "Инсайдеры сообщают об интересе к бразильскому полузащитнику. Подробности сделки.",
+                fullText: "Подробности о трансферах. Суммы, сроки контрактов и комментарии агентов.",
+                date: "16 апреля 2026"
+            },
+            {
+                id: 3,
+                title: "Интервью с капитаном",
+                excerpt: "«Мы готовы биться за каждый мяч». Большое интервью перед дерби.",
+                fullText: "Текст интервью с капитаном команды. О мотивации, о поддержке трибун и о планах на еврокубки.",
+                date: "15 апреля 2026"
+            },
+            {
+                id: 4,
+                title: "Тактический разбор матча с ЦСКА",
+                excerpt: "Как схема 4-3-3 помогла вскрыть оборону соперника. Графика и видео.",
+                fullText: "Глубокий тактический анализ прошедшего матча.",
+                date: "14 апреля 2026"
+            }
+        ];
+
+        // 3. Standings Data (Top 5)
+        const standingsData = [
+            { pos: 1, team: "Зенит", games: 24, points: 58 },
+            { pos: 2, team: "Краснодар", games: 24, points: 52 },
+            { pos: 3, team: "Динамо", games: 24, points: 49 },
+            { pos: 4, team: "Спартак", games: 24, points: 45 },
+            { pos: 5, team: "ЦСКА", games: 24, points: 42 }
+        ];
+
+        // 4. Top Scorer
+        const topScorer = {
+            name: "Матео Кассьерра",
+            goals: 18,
+            flag: "🇨🇴"
+        };
+
+        // 5. Archive Issues
+        const archiveData = [
+            { issue: "Выпуск №42", date: "10.04.2026", link: "#" },
+            { issue: "Выпуск №41", date: "03.04.2026", link: "#" },
+            { issue: "Выпуск №40", date: "27.03.2026", link: "#" },
+            { issue: "Спецвыпуск", date: "20.03.2026", link: "#" }
+        ];
+
+        // 6. Quotes
+        const quotesData = [
+            "«Зенит» — это не просто клуб, это стиль жизни.",
+            "Победа любит подготовленных.",
+            "Газпром Арена — наша крепость.",
+            "Только вперед, только победа!"
+        ];
+
+        /* 
+         * ========================================================================
+         * LOGIC & RENDERING
+         * ========================================================================
+         */
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Set Date
+            const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('headerDate').textContent = new Date().toLocaleDateString('ru-RU', dateOptions);
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // 2. Render Matches
+            const matchesContainer = document.getElementById('matchesContainer');
+            let nextMatchDate = null;
+
+            matchesData.forEach((match, index) => {
+                if(index === 0) nextMatchDate = new Date(match.date);
+
+                const card = document.createElement('div');
+                card.className = 'match-card';
+                
+                // Format Date
+                const d = new Date(match.date);
+                const dateStr = d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
+
+                card.innerHTML = `
+                    <div class="match-league">${match.league}</div>
+                    <div class="match-teams">
+                        <span>${match.home}</span>
+                        <span class="vs-badge">VS</span>
+                        <span>${match.away}</span>
+                    </div>
+                    <div class="match-info">
+                        <span><i class="far fa-clock"></i> ${dateStr}</span>
+                        <span><i class="fas fa-map-marker-alt"></i> ${match.location}</span>
+                    </div>
+                    <button class="btn-add-cal" onclick="alert('Функция добавления в календарь в разработке')">
+                        <i class="far fa-calendar-plus"></i> Добавить в календарь
+                    </button>
+                `;
+                matchesContainer.appendChild(card);
+            });
+
+            // 3. Days Counter
+            if(nextMatchDate) {
+                const now = new Date();
+                const diffTime = Math.abs(nextMatchDate - now);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+                document.getElementById('daysCounter').innerHTML = `<i class="fas fa-hourglass-half"></i> До следующего матча осталось ${diffDays} дн.`;
+            }
+
+            // 4. Render News
+            const newsContainer = document.getElementById('newsContainer');
+            
+            function renderNews(items) {
+                newsContainer.innerHTML = '';
+                items.forEach(news => {
+                    const card = document.createElement('div');
+                    card.className = 'news-card';
+                    card.innerHTML = `
+                        <div class="news-img"></div>
+                        <div class="news-content">
+                            <div class="news-date">${news.date}</div>
+                            <h3 class="news-title">${news.title}</h3>
+                            <p class="news-excerpt">${news.excerpt}</p>
+                            <div class="news-footer">
+                                <a href="#" class="btn-read-more" onclick="openModal(${news.id}); return false;">Читать далее &rarr;</a>
+                                <i class="fas fa-share-alt btn-share" onclick="alert('Ссылка скопирована!')"></i>
+                            </div>
+                        </div>
+                    `;
+                    newsContainer.appendChild(card);
+                    
+                    // Trigger animation slightly later for staggered effect
+                    setTimeout(() => card.classList.add('visible'), 100);
+                });
+            }
+            renderNews(newsData);
+
+            // Search Functionality
+            document.getElementById('newsSearch').addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                const filtered = newsData.filter(n => n.title.toLowerCase().includes(term) || n.excerpt.toLowerCase().includes(term));
+                renderNews(filtered);
+            });
+
+            // 5. Render Standings
+            const standingsBody = document.getElementById('standingsBody');
+            standingsData.forEach(row => {
+                const tr = document.createElement('tr');
+                if(row.team === 'Зенит') tr.className = 'highlight';
+                tr.innerHTML = `
+                    <td>${row.pos}</td>
+                    <td>${row.team}</td>
+                    <td>${row.games}</td>
+                    <td>${row.points}</td>
+                `;
+                standingsBody.appendChild(tr);
+            });
+
+            // 6. Render Top Scorer
+            const scorerCard = document.getElementById('topScorerCard');
+            scorerCard.innerHTML = `
+                <div class="player-avatar"><i class="fas fa-user"></i></div>
+                <div class="scorer-name">${topScorer.name} ${topScorer.flag}</div>
+                <div class="scorer-goals">${topScorer.goals}</div>
+                <div class="scorer-label">Голов в сезоне</div>
+            `;
+
+            // 7. Render Archive
+            const archiveContainer = document.getElementById('archiveContainer');
+            archiveData.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'archive-card';
+                card.innerHTML = `
+                    <div class="issue-cover"><i class="fas fa-newspaper"></i></div>
+                    <h4 style="margin-bottom: 5px;">${item.issue}</h4>
+                    <p style="font-size: 0.8rem; color: #888; margin-bottom: 15px;">${item.date}</p>
+                    <button class="btn-add-cal" onclick="alert('Выпуск готовится к публикации')">Читать</button>
+                `;
+                archiveContainer.appendChild(card);
+            });
+
+            // 8. Random Quote
+            const randomQuote = quotesData[Math.floor(Math.random() * quotesData.length)];
+            document.getElementById('quoteText').textContent = randomQuote;
+
+            // 9. Scroll Animations (Intersection Observer)
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.news-card').forEach(card => observer.observe(card));
+        });
+
+        // --- UI Interactions ---
+
+        // Sticky Header Effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('newsModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDate = document.getElementById('modalDate');
+        const modalBody = document.getElementById('modalBody');
+
+        function openModal(id) {
+            const newsItem = newsData.find(n => n.id === id);
+            if(newsItem) {
+                modalTitle.textContent = newsItem.title;
+                modalDate.textContent = newsItem.date;
+                modalBody.textContent = newsItem.fullText;
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+        }
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if(e.target === modal) {
+                modal.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+    </script>
 </body>
 </html>
