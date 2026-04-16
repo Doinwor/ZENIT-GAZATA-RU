@@ -7,11 +7,38 @@
         body { font-family: Georgia, serif; max-width: 800px; margin: 40px auto; padding: 0 20px; }
         h1 { color: #003087; border-bottom: 3px solid #003087; padding-bottom: 10px; }
         .subtitle { color: #666; font-style: italic; }
+        nav { margin: 20px 0; }
+        nav a { margin-right: 15px; color: #003087; text-decoration: none; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        .news { background: #f4f7fc; border-left: 4px solid #003087; padding: 10px 15px; margin: 15px 0; }
+        .news h3 { margin: 0 0 5px; }
+        .news span { font-size: 0.85em; color: #888; }
+        footer { margin-top: 40px; font-size: 0.85em; color: #aaa; text-align: center; }
     </style>
 </head>
 <body>
     <h1>⚽ Газета ЗЕНИТ</h1>
     <p class="subtitle">Официальное издание болельщиков ФК Зенит</p>
-    <p>Добро пожаловать! Сайт находится в разработке. Скоро здесь появятся новости, статьи и репортажи.</p>
+
+    <nav>
+        <a href="#">Главная</a>
+        <a href="#">Новости</a>
+        <a href="#">Матчи</a>
+        <a href="#">О газете</a>
+    </nav>
+
+    <div class="news">
+        <span>12 июля 2025</span>
+        <h3>Зенит открывает новый сезон</h3>
+        <p>Команда готовится к старту чемпионата. Тренировочный лагерь прошёл успешно.</p>
+    </div>
+
+    <div class="news">
+        <span>10 июля 2025</span>
+        <h3>Интервью с капитаном</h3>
+        <p>Капитан команды рассказал о целях на сезон и атмосфере в раздевалке.</p>
+    </div>
+
+    <footer>© 2025 Газета ЗЕНИТ · Все права защищены</footer>
 </body>
 </html>
